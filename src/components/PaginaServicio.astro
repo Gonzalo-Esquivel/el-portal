@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { d } from '../lib/i18n/demo.js';
+import { t } from '../lib/i18n/ui.js';
+import { formatearPrecio } from '../lib/i18n/formato.js';
+import { RUTAS, rutasAlternas } from '../lib/i18n/rutas.js';
+import {
+  SPA_MUESTRA,
+  MENU_MUESTRA,
+  HORAS_SPA_MUESTRA,
+  FRANJAS_RESTAURANTE_MUESTRA,
+} from '../lib/demo/servicios.js';
+
+const { lang, tipo } = Astro.props;
+const spa = tipo === 'spa';
+const titulo = spa ? 'spaPaginaTitulo' : 'restaurantePaginaTitulo';
+const introduccion = spa ? 'spaPaginaIntro' : 'restaurantePaginaIntro';
+const items = spa ? SPA_MUESTRA : MENU_MUESTRA;
+const horas = spa ? HORAS_SPA_MUESTRA : FRANJAS_RESTAURANTE_MUESTRA;
+---
+
+<Base
+  lang={lang}
+  ruta={RUTAS[lang][tipo]}
+  alternosRutas={rutasAlternas(tipo)}
+  titulo={d(lang, spa ? 'spaMeta' : 'restauranteMeta')}
+  descripcion={d(lang, introduccion)}
+>
+  <div class="contenedor pagina-demo">
+    <div class="demo-servicio__cabecera" data-aparecer>
+      <div>
+        <p class="etiqueta">{t(lang, spa ? 'spaTitulo' : 'restauranteTitulo')}</p>
+        <h1>{d(lang, titulo)}</h1>
+        <p class="demo-servicio__intro">{d(lang, introduccion)}</p>
+        <p class="aviso-simulacion" role="note">{d(lang, 'aviso')}</p>
+      </div>
+      <img
+        class="demo-servicio__foto"
+        src={spa ? '/fotos/spa.svg' : '/fotos/restaurante.svg'}
+        alt={d(lang, introduccion)}
+        width="900"
+        height="600"
+      />
+    </div>
+
+    <section class="seccion" aria-labelledby="items-titulo">
+      <div class="cabecera-seccion">
+        <p class="etiqueta">{t(lang, 'serviciosEtiqueta')}</p>
+        <h2 id="items-titulo">{d(lang, spa ? 'spaServicio' : 'menuTitulo')}</h2>
+        <p>{t(lang, spa ? 'spaHorario' : 'restauranteHorario')}</p>
+      </div>
+      <ul class="demo-cards">
+        {items.map((item) => (
+          <li class="demo-card" data-aparecer>
+            <div class="demo-card__body">
+              <h3>{d(lang, item.nombre)}</h3>
+              <p>{d(lang, item.descripcion)}</p>
+              <p><strong>{formatearPrecio(item.precio, lang)}</strong></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="demo-panel" aria-labelledby="simulador-titulo" data-aparecer>
+      <h2 id="simulador-titulo">{d(lang, 'simuladorTitulo')}</h2>
+      <p class="demo-form__ayuda">{d(lang, 'formularioNota')}</p>
+      <form class="demo-form" data-simulador data-lang={lang} data-tipo={tipo} action="#" method="get">
+        {spa ? (
+          <label>
+            {d(lang, 'spaServicio')}
+            <select name="servicio" required>
+              <option value="">{d(lang, 'selecciona')}</option>
+              {SPA_MUESTRA.map((item) => (
+                <option value={item.id}>{d(lang, item.nombre)}</option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <label>
+            {d(lang, 'restoPersonas')}
+            <select name="personas" required>
+              {[1, 2, 3, 4, 5, 6].map((cantidad) => (
+                <option value={cantidad}>{cantidad}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        <label>
+          {d(lang, spa ? 'spaFecha' : 'restoDia')}
+          <input name="dia" type="date" required />
+        </label>
+        <label>
+          {d(lang, spa ? 'spaHora' : 'restoFranja')}
+          <select name="hora" required>
+            <option value="">{d(lang, 'selecciona')}</option>
+            {horas.map((hora) => <option value={hora}>{hora}</option>)}
+          </select>
+        </label>
+        <button class="boton" type="submit">{d(lang, spa ? 'spaTurno' : 'restoMesa')}</button>
+      </form>
+      <p class="demo-status" data-estado-simulador role="status" aria-live="polite" hidden></p>
+      <noscript><p class="aviso-simulacion">{d(lang, 'aviso')}</p></noscript>
+    </section>
+
+    <div class="demo-acciones">
+      <a class="boton boton--fantasma" href={RUTAS[lang].inicio}>{d(lang, 'regresar')}</a>
+      <a class="boton boton--fantasma" href={RUTAS[lang][spa ? 'restaurante' : 'spa']}>
+        {d(lang, spa ? 'verRestaurante' : 'verSpa')}
+      </a>
+    </div>
+  </div>
+  <script>import '../scripts/servicios-demo.js';</script>
+</Base>
+
+<style>
+  .demo-servicio__intro {
+    margin-top: 1rem;
+    color: var(--texto-suave);
+    font-size: 1.05rem;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatearPrecio } from '../lib/i18n/formato.js';
+import { personasEtiqueta, t } from '../lib/i18n/ui.js';
+import { d } from '../lib/i18n/demo.js';
+import { RUTAS, rutaHabitacion, rutasAlternas } from '../lib/i18n/rutas.js';
+
+const { lang, habitacion } = Astro.props;
+const texto = habitacion.textos[lang] ?? habitacion.textos.es;
+---
+
+<Base
+  lang={lang}
+  ruta={rutaHabitacion(lang, habitacion.slug)}
+  alternosRutas={rutasAlternas('detalle', habitacion.slug)}
+  titulo={`${texto.nombre} | El Portal · Humahuaca`}
+  descripcion={texto.descripcion}
+>
+  <div class="contenedor pagina-demo">
+    <div class="pagina-demo__intro" data-aparecer>
+      <p class="etiqueta">{t(lang, 'habitacionesEtiqueta')}</p>
+      <h1>{texto.nombre}</h1>
+      <p>{d(lang, 'detalleIntro')}</p>
+      <p class="aviso-simulacion" role="note">{d(lang, 'aviso')}</p>
+    </div>
+
+    <div class="demo-ficha" data-aparecer>
+      <img src={habitacion.imagen} alt={texto.alt} width="800" height="600" />
+      <div class="demo-ficha__datos demo-panel">
+        <h2>{texto.nombre}</h2>
+        <p>{texto.descripcion}</p>
+        <p><strong>{d(lang, 'capacidad')}:</strong> {personasEtiqueta(habitacion.capacidad, lang)}</p>
+        <p><strong>{d(lang, 'unidades')}:</strong> {habitacion.unidades}</p>
+        <p><strong>{d(lang, 'precio')}:</strong> {formatearPrecio(habitacion.precioNoche, lang)} {t(lang, 'porNoche')}</p>
+        <ul>
+          {texto.amenities.map((amenity) => <li>{amenity}</li>)}
+        </ul>
+        <div class="demo-acciones">
+          <a class="boton" href={RUTAS[lang].alojamiento}>
+            {d(lang, 'verRecorrido')}
+          </a>
+          <a class="boton boton--fantasma" href={RUTAS[lang].inicio}>
+            {d(lang, 'regresar')}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

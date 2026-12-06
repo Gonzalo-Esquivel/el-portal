@@ -1,6 +1,8 @@
 ---
 import { formatearPrecio } from '../lib/i18n/formato.js';
 import { personasEtiqueta, t } from '../lib/i18n/ui.js';
+import { d } from '../lib/i18n/demo.js';
+import { rutaHabitacion } from '../lib/i18n/rutas.js';
 
 const { habitacion, lang } = Astro.props;
 const texto = habitacion.textos[lang] ?? habitacion.textos.es;
@@ -39,7 +41,9 @@ const texto = habitacion.textos[lang] ?? habitacion.textos.es;
         <strong>{formatearPrecio(habitacion.precioNoche, lang)}</strong>
         <span>{t(lang, 'porNoche')}</span>
       </p>
-      <a class="boton boton--fantasma" href="#alojamiento">{t(lang, 'consultarDisponibilidad')}</a>
+      <a class="boton boton--fantasma" href={rutaHabitacion(lang, habitacion.slug)}>
+        {d(lang, 'detalle')}
+      </a>
     </div>
   </div>
 </article>

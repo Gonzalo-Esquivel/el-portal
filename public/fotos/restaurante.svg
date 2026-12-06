@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ilustración ficticia de una mesa de cocina regional</title>
+  <rect width="900" height="600" fill="#E8D4B8" />
+  <path d="M0 360 180 302 360 360 560 292 760 350 900 307v293H0Z" fill="#C49370" />
+  <path d="M0 410 180 368 360 420 560 348 760 406 900 363v237H0Z" fill="#A76B4D" />
+  <path d="M0 500h900v100H0Z" fill="#D3B28C" />
+  <path d="M110 420h680l52 180H58Z" fill="#6E4638" />
+  <path d="M160 426h580l32 128H128Z" fill="#AD7857" />
+  <ellipse cx="450" cy="460" rx="200" ry="76" fill="#F5EBDD" />
+  <ellipse cx="450" cy="450" rx="165" ry="55" fill="#E5C6A0" />
+  <ellipse cx="450" cy="448" rx="125" ry="40" fill="#E8BA72" />
+  <g fill="#4E6B51">
+    <ellipse cx="395" cy="436" rx="33" ry="16" transform="rotate(-15 395 436)" />
+    <ellipse cx="475" cy="449" rx="39" ry="18" transform="rotate(24 475 449)" />
+    <ellipse cx="523" cy="430" rx="23" ry="11" transform="rotate(-25 523 430)" />
+  </g>
+  <g fill="#B5542D">
+    <circle cx="420" cy="460" r="16" />
+    <circle cx="502" cy="460" r="13" />
+    <circle cx="458" cy="425" r="11" />
+  </g>
+  <path d="M195 395h24v74h-24ZM710 395h24v74h-24Z" fill="#FFF9F0" />
+  <path d="M207 395V310m515 85v-85" stroke="#6E4638" stroke-width="7" />
+  <path d="M180 316h54l-14-94h-26Z" fill="#F3D6AF" opacity=".85" />
+  <path d="M695 316h54l-14-94h-26Z" fill="#F3D6AF" opacity=".85" />
+  <circle cx="450" cy="132" r="48" fill="#F8E5C3" opacity=".7" />
+</svg>

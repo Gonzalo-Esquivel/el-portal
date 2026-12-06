@@ -72,9 +72,4 @@
     </g>
   </g>
 
-  <!-- Aves -->
-  <g fill="none" stroke="#5A382C" stroke-width="3" stroke-linecap="round" opacity="0.55">
-    <path d="M930 205q14-12 28 0M962 205q14-12 28 0" />
-    <path d="M1010 160q10-9 20 0M1032 160q10-9 20 0" />
-  </g>
 </svg>

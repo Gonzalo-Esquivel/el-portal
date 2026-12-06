@@ -34,6 +34,8 @@ export const ui = {
     navAlojamiento: 'Alojamiento',
     navHabitaciones: 'Habitaciones',
     navServicios: 'Spa y restaurante',
+    navSpa: 'Spa',
+    navRestaurante: 'Restaurante',
     navUbicacion: 'Ubicación',
     idiomaEtiqueta: 'Idioma',
     temaEtiqueta: 'Tema',
@@ -42,7 +44,7 @@ export const ui = {
 
     metaTitulo: 'El Portal · Hotel, Spa y Restaurante en Humahuaca, Jujuy',
     metaDescripcion:
-      'Hotel de adobe en la Quebrada de Humahuaca con spa y restaurante regional. Cuatro tipos de habitación, desayuno incluido y solicitud de reserva sin pago online.',
+      'Maqueta ficticia de El Portal en Humahuaca: cuatro tipos de habitación, spa y restaurante regional. Sin reservas reales.',
 
     heroEtiqueta: 'Quebrada de Humahuaca · Jujuy, Argentina',
     heroTitulo: 'Descansar en el corazón de la quebrada',
@@ -63,10 +65,10 @@ export const ui = {
     personas3: '3 personas',
     personas4: '4 personas',
     verDisponibilidad: 'Ver disponibilidad',
-    buscadorNota: 'Respondemos en 24 h hábiles. Sin pago online.',
+    buscadorNota: 'Solo demostración: no se consulta disponibilidad ni se envían datos.',
     errorFechas: 'La salida tiene que ser posterior a la entrada.',
     demoBusqueda:
-      'Esta demo todavía no consulta disponibilidad real. La búsqueda se conecta en la etapa 3; mientras tanto, podés ver los cuatro tipos de habitación.',
+      'Esta búsqueda es ficticia. No consulta disponibilidad real.',
 
     caminosEtiqueta: 'Dos formas de visitarnos',
     dormirEtiqueta: 'Alojamiento',
@@ -75,7 +77,7 @@ export const ui = {
       'Cuatro tipos de habitación con desayuno incluido, entre cerros y paredes de adobe.',
     dormirDato1: '4 tipos de habitación',
     dormirDato2: 'Desayuno incluido',
-    dormirDato3: 'Solicitud sin cuenta',
+    dormirDato3: 'Recorrido de muestra',
     dormirCta: 'Ver habitaciones',
     visitaEtiqueta: 'Spa y restaurante',
     visitaTitulo: 'Una tarde en El Portal',
@@ -94,13 +96,13 @@ export const ui = {
     desde: 'Desde',
     porNoche: 'por noche',
     notaTarifas:
-      'Tarifas de ejemplo con desayuno incluido. El total se confirma al enviar la solicitud.',
+      'Tarifas ficticias con desayuno incluido. Esta maqueta no recibe solicitudes reales.',
     consultarDisponibilidad: 'Consultar disponibilidad',
 
     serviciosEtiqueta: 'Para huéspedes y visitantes',
     serviciosTitulo: 'Spa y restaurante',
     serviciosTexto:
-      'Dos motivos para quedarse un rato más. La reserva online de turnos y mesas se habilita en una próxima etapa.',
+      'Dos motivos para quedarse un rato más. Podés probar turnos y mesas simulados, sin reservar nada.',
     spaTitulo: 'Spa de la quebrada',
     spaTexto:
       'Masajes, baños de hierbas de altura y una sala de descanso frente al cerro.',
@@ -110,7 +112,7 @@ export const ui = {
       'Productos de la quebrada, meriendas largas y una cena tranquila al volver del paseo.',
     restauranteHorario: 'Merienda 16:00–19:00 · Cena 20:00–23:00',
     serviciosNota:
-      'La reserva de turnos y mesas llega en la etapa 6. Por ahora, estos datos son de muestra.',
+      'Horarios, menú y servicios ficticios. Ningún turno o mesa se reserva de verdad.',
 
     ubicacionEtiqueta: 'Dónde estamos',
     ubicacionTitulo: 'En plena Quebrada de Humahuaca',
@@ -144,6 +146,8 @@ export const ui = {
     navAlojamiento: 'Accommodation',
     navHabitaciones: 'Rooms',
     navServicios: 'Spa & Restaurant',
+    navSpa: 'Spa',
+    navRestaurante: 'Restaurant',
     navUbicacion: 'Location',
     idiomaEtiqueta: 'Language',
     temaEtiqueta: 'Theme',
@@ -152,7 +156,7 @@ export const ui = {
 
     metaTitulo: 'El Portal · Hotel, Spa & Restaurant in Humahuaca, Jujuy',
     metaDescripcion:
-      'Adobe hotel in the Quebrada de Humahuaca with a spa and regional restaurant. Four room types, breakfast included and a booking request with no online payment.',
+      'Fictional demo of El Portal in Humahuaca: four room types, spa and regional restaurant. No real bookings.',
 
     heroEtiqueta: 'Quebrada de Humahuaca · Jujuy, Argentina',
     heroTitulo: 'Rest in the heart of the Quebrada',
@@ -173,10 +177,10 @@ export const ui = {
     personas3: '3 guests',
     personas4: '4 guests',
     verDisponibilidad: 'Check availability',
-    buscadorNota: 'We reply within 24 business hours. No online payment.',
+    buscadorNota: 'Demo only: no live availability check or data submission.',
     errorFechas: 'Check-out must be after check-in.',
     demoBusqueda:
-      'This demo does not check real availability yet. Search is connected in stage 3; for now, browse the four room types.',
+      'This is a fictional search. It does not check live availability.',
 
     caminosEtiqueta: 'Two ways to visit',
     dormirEtiqueta: 'Accommodation',
@@ -185,7 +189,7 @@ export const ui = {
       'Four room types with breakfast included, among hills and adobe walls.',
     dormirDato1: '4 room types',
     dormirDato2: 'Breakfast included',
-    dormirDato3: 'Request without an account',
+    dormirDato3: 'Sample journey',
     dormirCta: 'See rooms',
     visitaEtiqueta: 'Spa & Restaurant',
     visitaTitulo: 'An afternoon at El Portal',
@@ -204,13 +208,13 @@ export const ui = {
     desde: 'From',
     porNoche: 'per night',
     notaTarifas:
-      'Sample rates with breakfast included. The total is confirmed when you send your request.',
+      'Fictional rates with breakfast included. This demo does not accept real requests.',
     consultarDisponibilidad: 'Check availability',
 
     serviciosEtiqueta: 'For guests and visitors',
     serviciosTitulo: 'Spa & Restaurant',
     serviciosTexto:
-      'Two reasons to stay a little longer. Online booking for spa sessions and tables opens in a later stage.',
+      'Two reasons to stay a little longer. Try sample spa sessions and tables without booking anything.',
     spaTitulo: 'Quebrada Spa',
     spaTexto:
       'Massages, high-altitude herb baths and a rest room facing the hills.',
@@ -220,7 +224,7 @@ export const ui = {
       'Local produce, long afternoon snacks and a quiet dinner after a day out.',
     restauranteHorario: 'Snacks 4–7 pm · Dinner 8–11 pm',
     serviciosNota:
-      'Spa and table booking arrives in stage 6. For now, this information is a sample.',
+      'Hours, menu and services are fictional. No session or table is actually booked.',
 
     ubicacionEtiqueta: 'Where we are',
     ubicacionTitulo: 'In the heart of the Quebrada de Humahuaca',
@@ -254,6 +258,8 @@ export const ui = {
     navAlojamiento: 'Hospedagem',
     navHabitaciones: 'Quartos',
     navServicios: 'Spa e restaurante',
+    navSpa: 'Spa',
+    navRestaurante: 'Restaurante',
     navUbicacion: 'Localização',
     idiomaEtiqueta: 'Idioma',
     temaEtiqueta: 'Tema',
@@ -262,7 +268,7 @@ export const ui = {
 
     metaTitulo: 'El Portal · Hotel, Spa e Restaurante em Humahuaca, Jujuy',
     metaDescripcion:
-      'Hotel de adobe na Quebrada de Humahuaca com spa e restaurante regional. Quatro tipos de quarto, café da manhã incluído e solicitação sem pagamento online.',
+      'Maquete fictícia do El Portal em Humahuaca: quatro tipos de quarto, spa e restaurante regional. Sem reservas reais.',
 
     heroEtiqueta: 'Quebrada de Humahuaca · Jujuy, Argentina',
     heroTitulo: 'Descansar no coração da Quebrada',
@@ -283,10 +289,10 @@ export const ui = {
     personas3: '3 pessoas',
     personas4: '4 pessoas',
     verDisponibilidad: 'Ver disponibilidade',
-    buscadorNota: 'Respondemos em até 24 h úteis. Sem pagamento online.',
+    buscadorNota: 'Apenas demonstração: sem consulta de vagas ou envio de dados.',
     errorFechas: 'A saída deve ser posterior à entrada.',
     demoBusqueda:
-      'Esta demonstração ainda não consulta disponibilidade real. A busca será conectada na etapa 3; por enquanto, veja os quatro tipos de quarto.',
+      'Esta busca é fictícia. Não consulta disponibilidade real.',
 
     caminosEtiqueta: 'Duas formas de nos visitar',
     dormirEtiqueta: 'Hospedagem',
@@ -295,7 +301,7 @@ export const ui = {
       'Quatro tipos de quarto com café da manhã incluído, entre morros e paredes de adobe.',
     dormirDato1: '4 tipos de quarto',
     dormirDato2: 'Café da manhã incluído',
-    dormirDato3: 'Solicitação sem conta',
+    dormirDato3: 'Percurso de amostra',
     dormirCta: 'Ver quartos',
     visitaEtiqueta: 'Spa e restaurante',
     visitaTitulo: 'Uma tarde no El Portal',
@@ -314,13 +320,13 @@ export const ui = {
     desde: 'A partir de',
     porNoche: 'por noite',
     notaTarifas:
-      'Valores de exemplo com café da manhã incluído. O total é confirmado no envio da solicitação.',
+      'Valores fictícios com café da manhã incluído. Esta demonstração não recebe solicitações reais.',
     consultarDisponibilidad: 'Consultar disponibilidade',
 
     serviciosEtiqueta: 'Para hóspedes e visitantes',
     serviciosTitulo: 'Spa e restaurante',
     serviciosTexto:
-      'Dois motivos para ficar mais um pouco. A reserva online de sessões e mesas chega em uma próxima etapa.',
+      'Dois motivos para ficar mais um pouco. Experimente sessões e mesas simuladas, sem reservar nada.',
     spaTitulo: 'Spa da Quebrada',
     spaTexto:
       'Massagens, banhos de ervas da altitude e uma sala de descanso diante do morro.',
@@ -330,7 +336,7 @@ export const ui = {
       'Produtos da Quebrada, lanches demorados e um jantar tranquilo na volta do passeio.',
     restauranteHorario: 'Lanches 16h–19h · Jantar 20h–23h',
     serviciosNota:
-      'A reserva de sessões e mesas chega na etapa 6. Por enquanto, estas informações são uma amostra.',
+      'Horários, cardápio e serviços fictícios. Nenhuma sessão ou mesa é realmente reservada.',
 
     ubicacionEtiqueta: 'Onde estamos',
     ubicacionTitulo: 'No coração da Quebrada de Humahuaca',

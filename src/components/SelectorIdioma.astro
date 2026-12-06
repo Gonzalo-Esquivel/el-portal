@@ -2,11 +2,10 @@
 import {
   IDIOMAS,
   NOMBRES_IDIOMA,
-  RUTAS_INICIO,
   t,
 } from '../lib/i18n/ui.js';
 
-const { lang } = Astro.props;
+const { lang, alternosRutas } = Astro.props;
 ---
 
 <nav class="idiomas" aria-label={t(lang, 'idiomaEtiqueta')}>
@@ -15,7 +14,7 @@ const { lang } = Astro.props;
       IDIOMAS.map((codigo) => (
         <li>
           <a
-            href={RUTAS_INICIO[codigo]}
+            href={alternosRutas[codigo]}
             hreflang={codigo}
             lang={codigo}
             aria-current={codigo === lang ? 'page' : undefined}

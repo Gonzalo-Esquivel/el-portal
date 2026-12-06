@@ -3,22 +3,25 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/demo.css';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import { IDIOMAS, RUTAS_INICIO, t } from '../lib/i18n/ui.js';
+import { rutasAlternas } from '../lib/i18n/rutas.js';
 
 const {
   lang,
   ruta = RUTAS_INICIO[lang],
   titulo = t(lang, 'metaTitulo'),
   descripcion = t(lang, 'metaDescripcion'),
+  alternosRutas = rutasAlternas('inicio'),
 } = Astro.props;
 
 const sitio = Astro.site ?? new URL('https://elportal.example');
 const canonical = new URL(ruta, sitio);
 const alternos = IDIOMAS.map((codigo) => ({
   codigo,
-  href: new URL(RUTAS_INICIO[codigo], sitio).href,
+  href: new URL(alternosRutas[codigo], sitio).href,
 }));
 const localesOg = { es: 'es_AR', en: 'en_US', pt: 'pt_BR' };
 const localeOg = localesOg[lang] ?? localesOg.es;
@@ -54,7 +57,7 @@ const localeOg = localesOg[lang] ?? localesOg.es;
         <link rel="alternate" hreflang={alterno.codigo} href={alterno.href} />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={new URL(RUTAS_INICIO.es, sitio).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternosRutas.es, sitio).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#f5ebdd" />
     <meta name="color-scheme" content="light dark" />
@@ -68,13 +71,14 @@ const localeOg = localesOg[lang] ?? localesOg.es;
   <body>
     <a class="saltar-enlace" href="#contenido">{t(lang, 'saltarContenido')}</a>
     <div class="aviso-demo" role="note">{t(lang, 'avisoDemo')}</div>
-    <Encabezado lang={lang} />
+    <Encabezado lang={lang} alternosRutas={alternosRutas} />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <Pie lang={lang} />
+    <Pie lang={lang} alternosRutas={alternosRutas} />
     <script>
       import '../scripts/tema.js';
+      import '../scripts/apariciones.js';
     </script>
   </body>
 </html>

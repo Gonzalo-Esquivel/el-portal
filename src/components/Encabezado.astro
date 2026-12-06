@@ -2,14 +2,16 @@
 import SelectorIdioma from './SelectorIdioma.astro';
 import ConmutadorTema from './ConmutadorTema.astro';
 import { RUTAS_INICIO, t } from '../lib/i18n/ui.js';
+import { RUTAS } from '../lib/i18n/rutas.js';
 
-const { lang } = Astro.props;
+const { lang, alternosRutas } = Astro.props;
 
 const enlaces = [
-  { href: '#alojamiento', texto: t(lang, 'navAlojamiento') },
-  { href: '#habitaciones', texto: t(lang, 'navHabitaciones') },
-  { href: '#servicios', texto: t(lang, 'navServicios') },
-  { href: '#ubicacion', texto: t(lang, 'navUbicacion') },
+  { href: RUTAS[lang].alojamiento, texto: t(lang, 'navAlojamiento') },
+  { href: `${RUTAS_INICIO[lang]}#habitaciones`, texto: t(lang, 'navHabitaciones') },
+  { href: RUTAS[lang].spa, texto: t(lang, 'navSpa') },
+  { href: RUTAS[lang].restaurante, texto: t(lang, 'navRestaurante') },
+  { href: `${RUTAS_INICIO[lang]}#ubicacion`, texto: t(lang, 'navUbicacion') },
 ];
 ---
 
@@ -54,7 +56,7 @@ const enlaces = [
     </nav>
 
     <div class="encabezado__acciones">
-      <SelectorIdioma lang={lang} />
+      <SelectorIdioma lang={lang} alternosRutas={alternosRutas} />
       <ConmutadorTema lang={lang} />
     </div>
   </div>
@@ -159,7 +161,7 @@ const enlaces = [
     gap: 0.45rem;
   }
 
-  @media (min-width: 901px) {
+  @media (min-width: 1160px) {
     .encabezado__interior {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;

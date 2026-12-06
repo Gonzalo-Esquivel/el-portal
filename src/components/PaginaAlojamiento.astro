@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../lib/i18n/ui.js';
+import { d } from '../lib/i18n/demo.js';
+import { RUTAS, rutasAlternas } from '../lib/i18n/rutas.js';
+
+const { lang } = Astro.props;
+---
+
+<Base
+  lang={lang}
+  ruta={RUTAS[lang].alojamiento}
+  alternosRutas={rutasAlternas('alojamiento')}
+  titulo={`${d(lang, 'alojamientoMeta')}`}
+  descripcion={d(lang, 'alojamientoIntro')}
+>
+  <div class="contenedor pagina-demo">
+    <div class="pagina-demo__intro" data-aparecer>
+      <p class="etiqueta">{t(lang, 'habitacionesEtiqueta')}</p>
+      <h1>{d(lang, 'alojamientoTitulo')}</h1>
+      <p>{d(lang, 'alojamientoIntro')}</p>
+      <p class="aviso-simulacion" role="note">{d(lang, 'aviso')}</p>
+    </div>
+
+    <section class="demo-panel" aria-labelledby="busqueda-titulo" data-aparecer>
+      <h2 id="busqueda-titulo">{t(lang, 'buscadorTitulo')}</h2>
+      <form class="demo-form" data-busqueda-demo action="#" method="get" data-lang={lang}>
+        <label>
+          {t(lang, 'entrada')}
+          <input type="date" name="entrada" required />
+        </label>
+        <label>
+          {t(lang, 'salida')}
+          <input type="date" name="salida" required />
+        </label>
+        <label>
+          {t(lang, 'personas')}
+          <select name="personas" required>
+            {[1, 2, 3, 4].map((cantidad) => (
+              <option value={cantidad} selected={cantidad === 2}>
+                {t(lang, `personas${cantidad}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button class="boton" type="submit">{t(lang, 'verDisponibilidad')}</button>
+      </form>
+      <p class="demo-form__ayuda">{d(lang, 'ejemploNota')}</p>
+      <button class="boton boton--fantasma" type="button" data-ejemplo-sin-cupo>
+        {d(lang, 'ejemploSinCupo')}
+      </button>
+    </section>
+
+    <section class="seccion" id="resultados" aria-labelledby="resultados-titulo">
+      <div class="cabecera-seccion">
+        <p class="etiqueta">{t(lang, 'habitacionesEtiqueta')}</p>
+        <h2 id="resultados-titulo">{d(lang, 'resultadoTitulo')}</h2>
+        <p>{d(lang, 'resultadoIntro')}</p>
+      </div>
+      <p class="demo-status" data-estado-busqueda role="status" aria-live="polite" tabindex="-1">
+        {d(lang, 'resultadoInicial')}
+      </p>
+      <ul class="demo-cards" data-resultados-demo></ul>
+      <noscript><p class="aviso-simulacion">{d(lang, 'aviso')}</p></noscript>
+    </section>
+  </div>
+  <script>import '../scripts/alojamiento-demo.js';</script>
+</Base>

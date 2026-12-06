@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ilustración ficticia de un spa entre cerros</title>
+  <rect width="900" height="600" fill="#E8D4B8" />
+  <path d="M0 290 100 230 230 298 360 170 500 280 620 190 760 285 900 215v385H0Z" fill="#C48C6A" />
+  <path d="M0 340 140 258 280 335 430 225 600 330 750 252 900 330v270H0Z" fill="#A86D51" />
+  <rect y="364" width="900" height="236" fill="#D8BD9A" />
+  <path d="M190 600V224a260 260 0 0 1 520 0v376Z" fill="#C58F68" />
+  <path d="M225 600V260a225 225 0 0 1 450 0v340Z" fill="#F4E6D2" />
+  <path d="M225 432h450" stroke="#AD7F5C" stroke-width="7" />
+  <ellipse cx="450" cy="467" rx="190" ry="55" fill="#A8BDB3" />
+  <ellipse cx="450" cy="450" rx="190" ry="51" fill="#7FB3CC" />
+  <path d="M275 451q90 17 176 0t174 0" fill="none" stroke="#DCECE5" stroke-width="8" opacity=".6" />
+  <g fill="#4E6B51">
+    <path d="M80 600V400l-34-25v-16l34 25V310h18v104l34-25v16l-34 25v170Z" />
+    <path d="M792 600V425l-28-21v-14l28 21V352h16v92l27-20v14l-27 20v142Z" />
+  </g>
+  <circle cx="450" cy="115" r="34" fill="#F9E7C6" opacity=".8" />
+</svg>

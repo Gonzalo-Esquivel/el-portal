@@ -1,0 +1,14 @@
+---
+import FichaHabitacion from '../../components/FichaHabitacion.astro';
+import { HABITACIONES } from '../../lib/demo/habitaciones.js';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return HABITACIONES.map((habitacion) => ({
+    params: { tipo: habitacion.slug },
+    props: { habitacion },
+  }));
+}
+const { habitacion } = Astro.props;
+---
+<FichaHabitacion lang="es" habitacion={habitacion} />

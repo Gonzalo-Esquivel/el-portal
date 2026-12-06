@@ -1,5 +1,6 @@
 ---
 import { t } from '../lib/i18n/ui.js';
+import { RUTAS } from '../lib/i18n/rutas.js';
 
 const { lang } = Astro.props;
 const personas = [1, 2, 3, 4];
@@ -8,10 +9,9 @@ const personas = [1, 2, 3, 4];
 <form
   class="buscador"
   data-buscador
-  action="#habitaciones"
+  action={RUTAS[lang].alojamiento}
   method="get"
   data-mensaje-error={t(lang, 'errorFechas')}
-  data-mensaje-demo={t(lang, 'demoBusqueda')}
   aria-labelledby="buscador-titulo"
 >
   <h2 id="buscador-titulo">{t(lang, 'buscadorTitulo')}</h2>

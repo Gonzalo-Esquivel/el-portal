@@ -229,6 +229,28 @@ select {
   flex: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .animaciones-activas .caminos .camino:not(.aparecio),
+  .animaciones-activas .cabecera-seccion:not(.aparecio),
+  .animaciones-activas .rejilla-habitaciones > li:not(.aparecio),
+  .animaciones-activas .servicio:not(.aparecio),
+  .animaciones-activas .ubicacion__info:not(.aparecio),
+  .animaciones-activas .ubicacion__mapa:not(.aparecio),
+  .animaciones-activas [data-aparecer]:not(.aparecio) {
+    transform: translateY(0.75rem);
+  }
+
+  .animaciones-activas .caminos .camino,
+  .animaciones-activas .cabecera-seccion,
+  .animaciones-activas .rejilla-habitaciones > li,
+  .animaciones-activas .servicio,
+  .animaciones-activas .ubicacion__info,
+  .animaciones-activas .ubicacion__mapa,
+  .animaciones-activas [data-aparecer] {
+    transition: transform 480ms ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

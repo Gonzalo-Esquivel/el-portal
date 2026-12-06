@@ -5,15 +5,18 @@ import {
   RUTAS_INICIO,
   t,
 } from '../lib/i18n/ui.js';
+import { RUTAS } from '../lib/i18n/rutas.js';
+import { d } from '../lib/i18n/demo.js';
 
-const { lang } = Astro.props;
+const { lang, alternosRutas } = Astro.props;
 const anio = new Date().getFullYear();
 
 const enlaces = [
-  { href: '#alojamiento', texto: t(lang, 'navAlojamiento') },
-  { href: '#habitaciones', texto: t(lang, 'navHabitaciones') },
-  { href: '#servicios', texto: t(lang, 'navServicios') },
-  { href: '#ubicacion', texto: t(lang, 'navUbicacion') },
+  { href: RUTAS[lang].alojamiento, texto: t(lang, 'navAlojamiento') },
+  { href: `${RUTAS_INICIO[lang]}#habitaciones`, texto: t(lang, 'navHabitaciones') },
+  { href: RUTAS[lang].spa, texto: t(lang, 'navSpa') },
+  { href: RUTAS[lang].restaurante, texto: t(lang, 'navRestaurante') },
+  { href: `${RUTAS_INICIO[lang]}#ubicacion`, texto: t(lang, 'navUbicacion') },
 ];
 ---
 
@@ -45,7 +48,7 @@ const enlaces = [
           IDIOMAS.map((codigo) => (
             <li>
               <a
-                href={RUTAS_INICIO[codigo]}
+                href={alternosRutas[codigo]}
                 hreflang={codigo}
                 lang={codigo}
                 aria-current={codigo === lang ? 'page' : undefined}
@@ -62,6 +65,27 @@ const enlaces = [
       <h2>{t(lang, 'contacto')}</h2>
       <p>{t(lang, 'direccion')}</p>
       <p class="pie__pendiente">{t(lang, 'contactoPendiente')}</p>
+    </div>
+
+    <div class="pie__redes" aria-label={d(lang, 'redesTitulo')}>
+      <h2>{d(lang, 'redesTitulo')}</h2>
+      <p>{d(lang, 'redesNota')}</p>
+      <div class="pie__iconos">
+        <span aria-label={`Instagram · ${d(lang, 'sinEnlace')}`} title={d(lang, 'sinEnlace')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+          </svg>
+          Instagram
+        </span>
+        <span aria-label={`Facebook · ${d(lang, 'sinEnlace')}`} title={d(lang, 'sinEnlace')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M14 21v-8h3l.5-3H14V8c0-1 .5-1.5 1.5-1.5H18V3.3A13 13 0 0 0 15.5 3C12.5 3 11 4.7 11 7.5V10H8v3h3v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+          Facebook
+        </span>
+      </div>
     </div>
   </div>
 
@@ -156,6 +180,47 @@ const enlaces = [
 
   .pie__pendiente {
     font-size: 0.8rem;
+  }
+
+  .pie__redes {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 0.45rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--borde);
+  }
+
+  .pie__redes h2 {
+    font-family: var(--fuente-texto);
+    font-size: 0.8rem;
+  }
+
+  .pie__redes p {
+    color: var(--texto-suave);
+    font-size: 0.83rem;
+  }
+
+  .pie__iconos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pie__iconos span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--texto-suave);
+    font-size: 0.82rem;
+    cursor: default;
+  }
+
+  .pie__iconos svg {
+    width: 1rem;
+    height: 1rem;
   }
 
   .pie__legal {

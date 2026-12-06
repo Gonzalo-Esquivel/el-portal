@@ -31,26 +31,17 @@ document.querySelectorAll('[data-buscador]').forEach((formulario) => {
   });
 
   formulario.addEventListener('submit', (evento) => {
-    evento.preventDefault();
-
-    if (!formulario.reportValidity()) return;
+    if (!formulario.reportValidity()) {
+      evento.preventDefault();
+      return;
+    }
 
     if (entrada.value && salida.value && salida.value <= entrada.value) {
+      evento.preventDefault();
       salida.setAttribute('aria-invalid', 'true');
       mostrarEstado(estado, formulario.dataset.mensajeError, 'error');
       salida.focus();
       return;
-    }
-
-    formulario.querySelectorAll('[aria-invalid]').forEach((campo) => {
-      campo.removeAttribute('aria-invalid');
-    });
-    mostrarEstado(estado, formulario.dataset.mensajeDemo, 'info');
-
-    const destino = document.getElementById('habitaciones');
-    if (destino) {
-      const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      destino.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
     }
   });
 });

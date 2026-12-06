@@ -3,6 +3,8 @@ import Buscador from './Buscador.astro';
 import TarjetaHabitacion from './TarjetaHabitacion.astro';
 import { HABITACIONES } from '../lib/demo/habitaciones.js';
 import { t } from '../lib/i18n/ui.js';
+import { d } from '../lib/i18n/demo.js';
+import { RUTAS } from '../lib/i18n/rutas.js';
 
 const { lang } = Astro.props;
 const enlaceMapa =
@@ -20,6 +22,14 @@ const enlaceMapa =
     decoding="async"
   />
   <div class="hero__velo" aria-hidden="true"></div>
+  <svg class="hero__aves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g class="hero__ave hero__ave--uno">
+      <path d="M930 205q14-12 28 0M962 205q14-12 28 0" />
+    </g>
+    <g class="hero__ave hero__ave--dos">
+      <path d="M1010 160q10-9 20 0M1032 160q10-9 20 0" />
+    </g>
+  </svg>
 
   <div class="contenedor hero__interior">
     <div class="hero__texto">
@@ -68,7 +78,7 @@ const enlaceMapa =
           <li>{t(lang, 'dormirDato3')}</li>
         </ul>
 
-        <a class="boton camino__cta" href="#habitaciones">
+        <a class="boton camino__cta" href={RUTAS[lang].alojamiento}>
           {t(lang, 'dormirCta')}
           <svg viewBox="0 0 24 24" class="icono" aria-hidden="true" focusable="false">
             <path
@@ -104,7 +114,7 @@ const enlaceMapa =
 
         <div class="camino__fila">
           <p class="camino__etiqueta">{t(lang, 'visitaEtiqueta')}</p>
-          <span class="insignia">{t(lang, 'proximamente')}</span>
+          <span class="insignia">{d(lang, 'demoCorto')}</span>
         </div>
         <h2 class="camino__titulo">{t(lang, 'visitaTitulo')}</h2>
         <p class="camino__texto">{t(lang, 'visitaTexto')}</p>
@@ -183,11 +193,12 @@ const enlaceMapa =
               />
             </svg>
           </span>
-          <span class="insignia">{t(lang, 'proximamente')}</span>
+          <span class="insignia">{d(lang, 'demoCorto')}</span>
         </div>
         <h3>{t(lang, 'spaTitulo')}</h3>
         <p>{t(lang, 'spaTexto')}</p>
         <p class="servicio__horario">{t(lang, 'spaHorario')}</p>
+        <a class="boton boton--fantasma" href={RUTAS[lang].spa}>{d(lang, 'verSpa')}</a>
       </article>
 
       <article class="servicio servicio--restaurante">
@@ -204,11 +215,14 @@ const enlaceMapa =
               />
             </svg>
           </span>
-          <span class="insignia">{t(lang, 'proximamente')}</span>
+          <span class="insignia">{d(lang, 'demoCorto')}</span>
         </div>
         <h3>{t(lang, 'restauranteTitulo')}</h3>
         <p>{t(lang, 'restauranteTexto')}</p>
         <p class="servicio__horario">{t(lang, 'restauranteHorario')}</p>
+        <a class="boton boton--fantasma" href={RUTAS[lang].restaurante}>
+          {d(lang, 'verRestaurante')}
+        </a>
       </article>
     </div>
 
@@ -299,6 +313,40 @@ const enlaceMapa =
       rgb(var(--velo-foto) / 0.45) 48%,
       rgb(var(--velo-foto) / 0.8) 100%
     );
+  }
+
+  .hero__aves {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    color: rgb(var(--velo-foto) / 0.7);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__ave--uno {
+      animation: vuelo-uno 14s ease-in-out infinite;
+    }
+
+    .hero__ave--dos {
+      animation: vuelo-dos 19s ease-in-out infinite;
+    }
+  }
+
+  @keyframes vuelo-uno {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(35px, -12px); }
+  }
+
+  @keyframes vuelo-dos {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-27px, 9px); }
   }
 
   .hero__interior {
@@ -540,6 +588,13 @@ const enlaceMapa =
     color: var(--texto);
     font-size: 0.82rem;
     font-weight: 500;
+  }
+
+  .servicio > .boton {
+    align-self: flex-start;
+    min-height: 2.5rem;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
   }
 
   .ubicacion {
