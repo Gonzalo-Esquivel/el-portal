@@ -1,0 +1,185 @@
+---
+import { t } from '../lib/i18n/ui.js';
+
+const { lang } = Astro.props;
+const personas = [1, 2, 3, 4];
+---
+
+<form
+  class="buscador"
+  data-buscador
+  action="#habitaciones"
+  method="get"
+  data-mensaje-error={t(lang, 'errorFechas')}
+  data-mensaje-demo={t(lang, 'demoBusqueda')}
+  aria-labelledby="buscador-titulo"
+>
+  <h2 id="buscador-titulo">{t(lang, 'buscadorTitulo')}</h2>
+
+  <div class="buscador__campos">
+    <div class="campo">
+      <label for="entrada">{t(lang, 'entrada')}</label>
+      <input id="entrada" name="entrada" type="date" required autocomplete="off" />
+    </div>
+
+    <div class="campo">
+      <label for="salida">{t(lang, 'salida')}</label>
+      <input
+        id="salida"
+        name="salida"
+        type="date"
+        required
+        autocomplete="off"
+        aria-describedby="buscador-estado"
+      />
+    </div>
+
+    <div class="campo campo--personas">
+      <label for="personas">{t(lang, 'personas')}</label>
+      <select id="personas" name="personas" required>
+        {
+          personas.map((cantidad) => (
+            <option value={cantidad} selected={cantidad === 2}>
+              {t(lang, `personas${cantidad}`)}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+
+    <button class="boton buscador__boton" type="submit">
+      {t(lang, 'verDisponibilidad')}
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M5 12h13M13 6l6 6-6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <p id="buscador-nota" class="buscador__nota">{t(lang, 'buscadorNota')}</p>
+  <p class="buscador__estado" id="buscador-estado" data-estado role="status" aria-live="polite" hidden></p>
+</form>
+
+<script>
+  import '../scripts/buscador.js';
+</script>
+
+<style>
+  .buscador {
+    width: min(100%, 24rem);
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    border: 1px solid color-mix(in srgb, var(--borde) 75%, var(--superficie));
+    border-radius: var(--radio-l);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+    color: var(--texto);
+  }
+
+  .buscador h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .buscador__campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .campo {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .campo label {
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .campo input,
+  .campo select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-s);
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 0.95rem;
+  }
+
+  .campo input:hover,
+  .campo select:hover {
+    border-color: color-mix(in srgb, var(--borde) 55%, var(--primario));
+  }
+
+  .campo input:focus-visible,
+  .campo select:focus-visible {
+    border-color: var(--primario);
+    outline: none;
+    box-shadow: var(--foco);
+  }
+
+  .campo input[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .campo--personas {
+    grid-column: 1 / -1;
+  }
+
+  .buscador__boton {
+    grid-column: 1 / -1;
+    margin-top: 0.15rem;
+  }
+
+  .buscador__nota {
+    margin-top: 0.8rem;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .buscador__estado {
+    margin-top: 0.8rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-s);
+    background: var(--fondo);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .buscador__estado[data-tipo='error'] {
+    border-color: color-mix(in srgb, var(--error) 45%, var(--borde));
+    background: color-mix(in srgb, var(--error) 8%, var(--superficie));
+    color: var(--error);
+  }
+
+  .buscador__estado[data-tipo='info'] {
+    border-color: color-mix(in srgb, var(--acento) 45%, var(--borde));
+    background: var(--acento-tinte);
+    color: var(--texto);
+  }
+
+  @media (max-width: 380px) {
+    .buscador__campos {
+      grid-template-columns: 1fr;
+    }
+
+    .campo--personas,
+    .buscador__boton {
+      grid-column: auto;
+    }
+  }
+</style>

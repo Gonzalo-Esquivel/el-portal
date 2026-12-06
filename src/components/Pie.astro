@@ -1,0 +1,194 @@
+---
+import {
+  IDIOMAS,
+  NOMBRES_IDIOMA,
+  RUTAS_INICIO,
+  t,
+} from '../lib/i18n/ui.js';
+
+const { lang } = Astro.props;
+const anio = new Date().getFullYear();
+
+const enlaces = [
+  { href: '#alojamiento', texto: t(lang, 'navAlojamiento') },
+  { href: '#habitaciones', texto: t(lang, 'navHabitaciones') },
+  { href: '#servicios', texto: t(lang, 'navServicios') },
+  { href: '#ubicacion', texto: t(lang, 'navUbicacion') },
+];
+---
+
+<footer class="pie">
+  <div class="contenedor pie__interior">
+    <div class="pie__marca">
+      <p class="pie__nombre">El Portal</p>
+      <p class="pie__texto">{t(lang, 'pieTexto')}</p>
+      <p class="pie__demo">{t(lang, 'pieDemo')}</p>
+    </div>
+
+    <div class="pie__columna">
+      <h2>{t(lang, 'pieNavegacion')}</h2>
+      <ul>
+        {
+          enlaces.map((enlace) => (
+            <li>
+              <a href={enlace.href}>{enlace.texto}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="pie__columna">
+      <h2>{t(lang, 'pieIdiomas')}</h2>
+      <ul>
+        {
+          IDIOMAS.map((codigo) => (
+            <li>
+              <a
+                href={RUTAS_INICIO[codigo]}
+                hreflang={codigo}
+                lang={codigo}
+                aria-current={codigo === lang ? 'page' : undefined}
+              >
+                {NOMBRES_IDIOMA[codigo]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="pie__columna">
+      <h2>{t(lang, 'contacto')}</h2>
+      <p>{t(lang, 'direccion')}</p>
+      <p class="pie__pendiente">{t(lang, 'contactoPendiente')}</p>
+    </div>
+  </div>
+
+  <div class="contenedor pie__legal">
+    <p>© {anio} El Portal</p>
+    <p>{t(lang, 'piePoliticas')}</p>
+    <p>{t(lang, 'pieCreditos')}</p>
+    <a href="#contenido">{t(lang, 'volverArriba')}</a>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    border-top: 1px solid var(--borde);
+    background: var(--superficie);
+  }
+
+  .pie__interior {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .pie__marca {
+    display: grid;
+    align-content: start;
+    gap: 0.55rem;
+  }
+
+  .pie__nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .pie__texto {
+    max-width: 20rem;
+    color: var(--texto-suave);
+    font-size: 0.88rem;
+  }
+
+  .pie__demo {
+    width: fit-content;
+    margin-top: 0.4rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--texto-suave);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  .pie__columna {
+    display: grid;
+    align-content: start;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .pie__columna h2 {
+    color: var(--texto);
+    font-family: var(--fuente-texto);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .pie__columna ul {
+    display: grid;
+    gap: 0.3rem;
+    list-style: none;
+  }
+
+  .pie__columna a {
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+
+  .pie__columna a:hover,
+  .pie__columna a[aria-current='page'] {
+    color: var(--primario-enlace);
+    text-decoration: underline;
+  }
+
+  .pie__columna p {
+    color: var(--texto-suave);
+  }
+
+  .pie__pendiente {
+    font-size: 0.8rem;
+  }
+
+  .pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.25rem;
+    padding-block: 1rem 1.25rem;
+    border-top: 1px solid var(--borde);
+    color: var(--texto-suave);
+    font-size: 0.74rem;
+  }
+
+  .pie__legal a {
+    color: var(--primario-enlace);
+  }
+
+  @media (max-width: 860px) {
+    .pie__interior {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pie__interior {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .pie__legal {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

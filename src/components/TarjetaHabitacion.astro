@@ -1,0 +1,167 @@
+---
+import { formatearPrecio } from '../lib/i18n/formato.js';
+import { personasEtiqueta, t } from '../lib/i18n/ui.js';
+
+const { habitacion, lang } = Astro.props;
+const texto = habitacion.textos[lang] ?? habitacion.textos.es;
+---
+
+<article class="tarjeta-habitacion">
+  <div class="tarjeta-habitacion__foto">
+    <img
+      src={habitacion.imagen}
+      alt={texto.alt}
+      width="800"
+      height="600"
+      decoding="async"
+    />
+  </div>
+
+  <div class="tarjeta-habitacion__cuerpo">
+    <div class="tarjeta-habitacion__cabecera">
+      <h3>{texto.nombre}</h3>
+      <p class="tarjeta-habitacion__capacidad">{personasEtiqueta(habitacion.capacidad, lang)}</p>
+    </div>
+
+    <p class="tarjeta-habitacion__descripcion">{texto.descripcion}</p>
+
+    <ul class="tarjeta-habitacion__amenities">
+      {
+        texto.amenities.map((amenity) => (
+          <li>{amenity}</li>
+        ))
+      }
+    </ul>
+
+    <div class="tarjeta-habitacion__pie">
+      <p class="precio">
+        <span>{t(lang, 'desde')}</span>
+        <strong>{formatearPrecio(habitacion.precioNoche, lang)}</strong>
+        <span>{t(lang, 'porNoche')}</span>
+      </p>
+      <a class="boton boton--fantasma" href="#alojamiento">{t(lang, 'consultarDisponibilidad')}</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .tarjeta-habitacion {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-m);
+    background: var(--superficie);
+    transition:
+      border-color var(--transicion),
+      box-shadow var(--transicion);
+  }
+
+  .tarjeta-habitacion:hover {
+    border-color: color-mix(in srgb, var(--borde) 40%, var(--primario));
+    box-shadow: var(--sombra);
+  }
+
+  .tarjeta-habitacion__foto {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--primario-tinte);
+  }
+
+  .tarjeta-habitacion__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms ease;
+  }
+
+  .tarjeta-habitacion:hover .tarjeta-habitacion__foto img {
+    transform: scale(1.025);
+  }
+
+  .tarjeta-habitacion__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.15rem 1.2rem 1.25rem;
+  }
+
+  .tarjeta-habitacion__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.75rem;
+  }
+
+  .tarjeta-habitacion h3 {
+    font-size: 1.35rem;
+  }
+
+  .tarjeta-habitacion__capacidad {
+    color: var(--texto-suave);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .tarjeta-habitacion__descripcion {
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .tarjeta-habitacion__amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tarjeta-habitacion__amenities li {
+    padding: 0.18rem 0.5rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .tarjeta-habitacion__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--borde);
+  }
+
+  .precio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem;
+    color: var(--texto-suave);
+    font-size: 0.78rem;
+  }
+
+  .precio strong {
+    color: var(--texto);
+    font-family: var(--fuente-titulos);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .tarjeta-habitacion__pie .boton {
+    min-height: 2.35rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.82rem;
+  }
+</style>

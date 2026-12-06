@@ -1,0 +1,90 @@
+---
+import { t } from '../lib/i18n/ui.js';
+
+const { lang } = Astro.props;
+const etiquetaOscuro = t(lang, 'temaActivarOscuro');
+const etiquetaClaro = t(lang, 'temaActivarClaro');
+---
+
+<button
+  class="conmutador-tema"
+  type="button"
+  data-conmutador-tema
+  data-etiqueta-oscuro={etiquetaOscuro}
+  data-etiqueta-claro={etiquetaClaro}
+  aria-label={etiquetaOscuro}
+  aria-pressed="false"
+  title={etiquetaOscuro}
+>
+  <svg class="icono icono--luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path
+      d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+    />
+  </svg>
+  <svg class="icono icono--sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+    <path
+      d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+  </svg>
+</button>
+
+<style>
+  .conmutador-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    background: var(--superficie);
+    color: var(--texto);
+    cursor: pointer;
+    transition:
+      background-color var(--transicion),
+      border-color var(--transicion),
+      color var(--transicion);
+  }
+
+  .conmutador-tema:hover {
+    border-color: var(--primario);
+    color: var(--primario-enlace);
+  }
+
+  .conmutador-tema .icono {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .icono--sol {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='claro'])) .icono--sol {
+      display: block;
+    }
+
+    :global(:root:not([data-theme='claro'])) .icono--luna {
+      display: none;
+    }
+  }
+
+  :global(:root[data-theme='oscuro']) .icono--sol {
+    display: block;
+  }
+
+  :global(:root[data-theme='oscuro']) .icono--luna {
+    display: none;
+  }
+</style>

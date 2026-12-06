@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Habitación triple con tres camas y ventanal a la quebrada</title>
+  <rect width="800" height="600" fill="#EFDCC2" />
+  <rect y="452" width="800" height="148" fill="#CCAD85" />
+  <path d="M0 452h800" stroke="#A9835F" stroke-width="4" opacity="0.5" />
+
+  <g>
+    <path d="M512 318V188a98 98 0 0 1 196 0v130Z" fill="#7A5B45" />
+    <path d="M524 318V192a86 86 0 0 1 172 0v126Z" fill="#E7A97B" />
+    <path d="M524 300 590 240l54 36 52-58v100H524Z" fill="#9A5F47" />
+    <path d="M524 318v-38l62-30 48 32 62-46v82Z" fill="#7A4636" />
+    <circle cx="646" cy="214" r="20" fill="#F8E5C3" />
+    <path d="M610 318v-126" stroke="#7A5B45" stroke-width="5" />
+    <path d="M524 246h172" stroke="#7A5B45" stroke-width="5" />
+  </g>
+
+  <rect x="90" y="286" width="440" height="152" rx="26" fill="#9A6247" />
+  <rect x="66" y="382" width="482" height="70" rx="14" fill="#7A523C" />
+  <rect x="78" y="372" width="458" height="52" rx="12" fill="#FFF9F0" />
+  <rect x="78" y="414" width="458" height="92" rx="14" fill="#2E6E8E" />
+  <path d="M78 436h458" stroke="#225773" stroke-width="4" opacity="0.55" />
+  <rect x="96" y="340" width="128" height="46" rx="16" fill="#FFF9F0" />
+  <rect x="242" y="340" width="128" height="46" rx="16" fill="#F7EEDF" />
+  <rect x="388" y="340" width="128" height="46" rx="16" fill="#FFF9F0" />
+  <rect x="66" y="506" width="482" height="16" rx="6" fill="#5E4032" />
+  <rect x="54" y="522" width="22" height="42" rx="5" fill="#5E4032" />
+  <rect x="538" y="522" width="22" height="42" rx="5" fill="#5E4032" />
+
+  <rect x="22" y="430" width="54" height="10" rx="4" fill="#7A5B45" />
+  <rect x="40" y="440" width="8" height="78" fill="#7A5B45" />
+  <path d="M44 392h22l9 38H35Z" fill="#F1D9B8" />
+
+  <rect x="596" y="420" width="94" height="12" rx="4" fill="#8B6349" />
+  <rect x="644" y="432" width="10" height="86" fill="#8B6349" />
+  <path d="M620 360h30l14 60h-58Z" fill="#F1D9B8" />
+  <path d="M628 360v-18h14v18" fill="none" stroke="#7A5B45" stroke-width="4" />
+
+  <ellipse cx="324" cy="552" rx="258" ry="28" fill="#D6B78F" />
+  <ellipse cx="324" cy="552" rx="204" ry="18" fill="#C4A47C" opacity="0.7" />
+
+  <g stroke="#B08963" stroke-width="3" opacity="0.35">
+    <path d="M0 470h800M0 500h800M0 530h800" />
+  </g>
+</svg>

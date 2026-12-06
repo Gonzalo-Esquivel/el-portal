@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Habitación doble con cama matrimonial y detalles de adobe</title>
+  <rect width="800" height="600" fill="#E3CBB0" />
+  <rect y="452" width="800" height="148" fill="#C4A47C" />
+  <path d="M0 452h800" stroke="#A9835F" stroke-width="4" opacity="0.5" />
+
+  <g>
+    <path d="M512 318V188a98 98 0 0 1 196 0v130Z" fill="#7A5B45" />
+    <path d="M524 318V192a86 86 0 0 1 172 0v126Z" fill="#CFE3E8" />
+    <path d="M524 298 596 234l50 38 50-54v100H524Z" fill="#8FAE8F" />
+    <path d="M524 318v-40l62-30 44 34 66-44v80Z" fill="#4E6B51" opacity="0.85" />
+    <circle cx="642" cy="210" r="20" fill="#F8E5C3" />
+    <path d="M610 318v-126" stroke="#7A5B45" stroke-width="5" />
+    <path d="M524 246h172" stroke="#7A5B45" stroke-width="5" />
+  </g>
+
+  <rect x="96" y="286" width="424" height="152" rx="26" fill="#8B5B43" />
+  <rect x="72" y="382" width="466" height="70" rx="14" fill="#6B4734" />
+  <rect x="84" y="372" width="442" height="52" rx="12" fill="#FFF9F0" />
+  <rect x="84" y="414" width="442" height="92" rx="14" fill="#4E6B51" />
+  <path d="M84 436h442" stroke="#3B533E" stroke-width="4" opacity="0.55" />
+  <rect x="118" y="340" width="166" height="48" rx="18" fill="#FFF9F0" />
+  <rect x="306" y="340" width="166" height="48" rx="18" fill="#F7EEDF" />
+  <rect x="72" y="506" width="466" height="16" rx="6" fill="#5E4032" />
+  <rect x="60" y="522" width="22" height="42" rx="5" fill="#5E4032" />
+  <rect x="528" y="522" width="22" height="42" rx="5" fill="#5E4032" />
+
+  <rect x="28" y="430" width="60" height="10" rx="4" fill="#7A5B45" />
+  <rect x="46" y="440" width="8" height="78" fill="#7A5B45" />
+  <path d="M50 392h24l10 38H40Z" fill="#F1D9B8" />
+
+  <rect x="596" y="420" width="94" height="12" rx="4" fill="#8B6349" />
+  <rect x="644" y="432" width="10" height="86" fill="#8B6349" />
+  <path d="M620 360h30l14 60h-58Z" fill="#F1D9B8" />
+  <path d="M628 360v-18h14v18" fill="none" stroke="#7A5B45" stroke-width="4" />
+
+  <ellipse cx="330" cy="552" rx="250" ry="28" fill="#C9B08C" />
+  <ellipse cx="330" cy="552" rx="196" ry="18" fill="#B79A75" opacity="0.7" />
+
+  <g stroke="#A9835F" stroke-width="3" opacity="0.35">
+    <path d="M0 470h800M0 500h800M0 530h800" />
+  </g>
+</svg>

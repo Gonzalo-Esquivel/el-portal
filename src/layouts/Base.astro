@@ -1,0 +1,99 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import { IDIOMAS, RUTAS_INICIO, t } from '../lib/i18n/ui.js';
+
+const {
+  lang,
+  ruta = RUTAS_INICIO[lang],
+  titulo = t(lang, 'metaTitulo'),
+  descripcion = t(lang, 'metaDescripcion'),
+} = Astro.props;
+
+const sitio = Astro.site ?? new URL('https://elportal.example');
+const canonical = new URL(ruta, sitio);
+const alternos = IDIOMAS.map((codigo) => ({
+  codigo,
+  href: new URL(RUTAS_INICIO[codigo], sitio).href,
+}));
+const localesOg = { es: 'es_AR', en: 'en_US', pt: 'pt_BR' };
+const localeOg = localesOg[lang] ?? localesOg.es;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      // Corre antes del primer pintado: evita el flash de tema incorrecto.
+      (function () {
+        var guardado = null;
+        try {
+          guardado = localStorage.getItem('tema');
+        } catch (error) {
+          // Si el almacenamiento está bloqueado, se respeta el sistema.
+        }
+        document.documentElement.dataset.theme =
+          guardado === 'claro' || guardado === 'oscuro'
+            ? guardado
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'oscuro'
+              : 'claro';
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonical.href} />
+    {
+      alternos.map((alterno) => (
+        <link rel="alternate" hreflang={alterno.codigo} href={alterno.href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(RUTAS_INICIO.es, sitio).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f5ebdd" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="El Portal" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={localeOg} />
+  </head>
+  <body>
+    <a class="saltar-enlace" href="#contenido">{t(lang, 'saltarContenido')}</a>
+    <div class="aviso-demo" role="note">{t(lang, 'avisoDemo')}</div>
+    <Encabezado lang={lang} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie lang={lang} />
+    <script>
+      import '../scripts/tema.js';
+    </script>
+  </body>
+</html>
+
+<style>
+  .aviso-demo {
+    padding: 0.45rem 1rem;
+    border-bottom: 1px solid var(--borde);
+    background: var(--superficie);
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

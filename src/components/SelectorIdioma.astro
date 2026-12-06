@@ -1,0 +1,62 @@
+---
+import {
+  IDIOMAS,
+  NOMBRES_IDIOMA,
+  RUTAS_INICIO,
+  t,
+} from '../lib/i18n/ui.js';
+
+const { lang } = Astro.props;
+---
+
+<nav class="idiomas" aria-label={t(lang, 'idiomaEtiqueta')}>
+  <ul>
+    {
+      IDIOMAS.map((codigo) => (
+        <li>
+          <a
+            href={RUTAS_INICIO[codigo]}
+            hreflang={codigo}
+            lang={codigo}
+            aria-current={codigo === lang ? 'page' : undefined}
+            class:list={['idiomas__enlace', codigo === lang && 'idiomas__enlace--activo']}
+          >
+            {NOMBRES_IDIOMA[codigo]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .idiomas ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1rem;
+    list-style: none;
+  }
+
+  .idiomas__enlace {
+    display: inline-block;
+    padding: 0.32rem 0.5rem;
+    border-radius: 999px;
+    color: var(--texto-suave);
+    font-size: 0.76rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .idiomas__enlace:hover {
+    background: var(--superficie);
+    color: var(--texto);
+  }
+
+  .idiomas__enlace--activo {
+    background: var(--superficie);
+    color: var(--texto);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--borde);
+  }
+</style>
